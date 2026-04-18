@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лёша & Эльза — Свадьба</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Cormorant+Garamond:wght@300;500&family=Inter:wght@300&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --gold:#d4af37;
+}
+
+body{
+    margin:0;
+    background:#0a0a0a;
+    color:#fff;
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+}
+
+/* PRELOADER */
+#preloader{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:#000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+    font-family:'Playfair Display';
+    letter-spacing:3px;
+}
+
+.hidden{opacity:0;transition:1s}
+
+/* HERO */
+.hero{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background: radial-gradient(circle at center, #1a1a1a, #000);
+}
+
+.hero h1{
+    font-family:'Playfair Display';
+    font-size:64px;
+    margin:10px 0;
+}
+
+.hero p{
+    opacity:.6;
+    letter-spacing:2px;
+}
+
+/* GOLD TEXT */
+.gold{
+    color:var(--gold);
+    text-shadow:0 0 10px rgba(212,175,55,0.4);
+}
+
+/* BUTTON */
+.btn{
+    margin-top:30px;
+    padding:12px 40px;
+    border:1px solid var(--gold);
+    color:var(--gold);
+    text-decoration:none;
+    transition:.4s;
+}
+
+.btn:hover{
+    background:var(--gold);
+    color:#000;
+}
+
+/* SECTIONS */
+section{
+    padding:100px 20px;
+    text-align:center;
+}
+
+h2{
+    font-family:'Cormorant Garamond';
+    font-size:36px;
+    letter-spacing:2px;
+}
+
+/* CARDS */
+.card{
+    border:1px solid rgba(255,255,255,0.08);
+    padding:25px;
+    margin:15px auto;
+    max-width:420px;
+    backdrop-filter:blur(6px);
+}
+
+/* TIMER */
+.timer{
+    font-size:28px;
+    letter-spacing:3px;
+    margin-top:20px;
+}
+
+/* FADE ANIMATION */
+.fade{
+    opacity:0;
+    transform:translateY(40px);
+    transition:1.2s ease;
+}
+.fade.show{
+    opacity:1;
+    transform:none;
+}
+
+/* FORM */
+input, textarea{
+    width:90%;
+    max-width:420px;
+    margin:10px;
+    padding:12px;
+    background:#111;
+    border:none;
+    color:white;
+}
+
+button{
+    padding:12px 40px;
+    border:none;
+    background:var(--gold);
+    color:#000;
+    cursor:pointer;
+}
+
+/* PARALLAX LIGHT */
+.light{
+    position:fixed;
+    width:500px;
+    height:500px;
+    background:radial-gradient(circle, rgba(212,175,55,0.15), transparent);
+    pointer-events:none;
+    top:0;
+    left:0;
+    transform:translate(-50%,-50%);
+}
+</style>
+</head>
+
+<body>
+
+<div id="preloader">L & E</div>
+<div class="light" id="light"></div>
+
+<section class="hero">
+    <div class="fade">
+        <p>ПРИГЛАШЕНИЕ</p>
+        <h1 class="gold">Лёша & Эльза</h1>
+        <p>06 июня 2026 • «Глянец»</p>
+        <div class="timer" id="timer"></div>
+        <a href="#rsvp" class="btn">Подтвердить</a>
+    </div>
+</section>
+
+<section>
+    <div class="fade">
+        <h2 class="gold">Детали</h2>
+        <div class="card">📍 «Глянец»</div>
+        <div class="card">📅 06.06.2026</div>
+        <div class="card">🕕 16:00</div>
+    </div>
+</section>
+
+<section>
+    <div class="fade">
+        <h2 class="gold">Дресс-код</h2>
+        <p>Black Tie / Luxury</p>
+        <p style="opacity:.5;">Элегантность и сдержанность</p>
+    </div>
+</section>
+
+<section>
+    <div class="fade">
+        <h2 class="gold">Тайминг</h2>
+        <div>16:00 — Сбор гостей</div>
+        <div>17:00 — Церемония</div>
+        <div>18:00 — Ужин</div>
+        <div>20:00 — Вечеринка</div>
+    </div>
+</section>
+
+<section id="rsvp">
+    <div class="fade">
+        <h2 class="gold">RSVP</h2>
+        <form onsubmit="send(event)">
+            <input required placeholder="Ваше имя">
+            <input required placeholder="Будете ли вы?">
+            <textarea placeholder="Комментарий"></textarea>
+            <br
+          <button>Отправить</button>
+        </form>
+    </div>
+</section>
+
+<section>
+    <div class="fade">
+        <h2 class="gold">Ждём вас</h2>
+        <p style="opacity:.6;">С любовью, Лёша и Эльза<
+
+
+p>
+    </div>
+</section>
+
+<script>
+// PRELOADER
+window.onload = () => {
+    document.getElementById('preloader').classList.add('hidden');
+};
+
+// FADE
+const observer = new IntersectionObserver(e=>{
+    e.forEach(x=>{
+        if(x.isIntersecting){
+            x.target.classList.add('show');
+        }
+    });
+});
+document.querySelectorAll('.fade').forEach(el=>observer.observe(el));
+
+// TIMER
+const targetDate = new Date("2026-06-06T16:00:00").getTime();
+setInterval(()=>{
+    const now = new Date().getTime();
+    const diff = targetDate - now;
+
+    const d = Math.floor(diff/(1000*60*60*24));
+    const h = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+    const m = Math.floor((diff%(1000*60*60))/(1000*60));
+
+    document.getElementById("timer").innerHTML =
+        d + "д " + h + "ч " + m + "м";
+},1000);
+
+// FORM
+function send(e){
+    e.preventDefault();
+    alert("Ответ получен 🤍");
+}
+
+// LIGHT EFFECT
+document.addEventListener("mousemove", e=>{
+    const light = document.getElementById("light");
+    light.style.top = e.clientY + "px";
+    light.style.left = e.clientX + "px";
+});
+</script>
+
+</body>
+</html>/
